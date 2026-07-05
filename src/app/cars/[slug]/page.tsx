@@ -25,10 +25,10 @@ export async function generateMetadata({
     .single();
 
   if (!car) {
-    return { title: 'ไม่พบรถยนต์ — AutoHub' };
+    return { title: 'ไม่พบรถยนต์ — Cars Center HUB' };
   }
 
-  const title = `${car.brand} ${car.model}${car.sub_model ? ` ${car.sub_model}` : ''} ปี ${car.year} — AutoHub`;
+  const title = `${car.brand} ${car.model}${car.sub_model ? ` ${car.sub_model}` : ''} ปี ${car.year} — Cars Center HUB`;
   const price = car.promotion_price && car.promotion_price > 0 ? car.promotion_price : car.cash_price;
   const description = `${car.brand} ${car.model} ปี ${car.year} ราคา ${formatPrice(price)} พร้อมเครื่องคำนวณค่างวดไฟแนนซ์ สภาพดี พร้อมขาย`;
 
@@ -184,7 +184,7 @@ export default async function CarDetailPage({
                     </svg>
                   </div>
                   <div className="flex-1">
-                    <h3 className="text-lg font-bold text-slate-800 mb-1">AutoHub</h3>
+                    <h3 className="text-lg font-bold text-slate-800 mb-1">Cars Center HUB</h3>
                     <p className="text-sm text-slate-500 mb-3">รถยนต์มือสองคุณภาพดี ราคาเป็นธรรม</p>
                     <div className="flex flex-col gap-2 text-sm text-slate-600">
                       <div className="flex items-center gap-2">

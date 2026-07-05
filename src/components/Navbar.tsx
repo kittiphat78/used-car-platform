@@ -46,14 +46,14 @@ export default function Navbar() {
           aria-label="เมนูหลัก"
         >
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-2.5 group" aria-label="AutoHub หน้าหลัก">
+          <Link href="/" className="flex items-center gap-2.5 group" aria-label="Cars Center HUB หน้าหลัก">
             <div className="w-8 h-8 rounded-lg bg-[#0f1b2d] flex items-center justify-center">
               <svg className="w-4.5 h-4.5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M8 17h8M8 17l-2-6h12l-2 6M8 17H6a2 2 0 01-2-2V9l2-4h12l2 4v6a2 2 0 01-2 2h-2" />
               </svg>
             </div>
             <span className="text-lg font-bold text-slate-900 tracking-tight">
-              Auto<span className="text-[#1e3a5f]">Hub</span>
+              Cars Center <span className="text-[#1e3a5f]">HUB</span>
             </span>
           </Link>
 

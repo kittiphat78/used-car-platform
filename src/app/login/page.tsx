@@ -43,15 +43,18 @@ export default function LoginPage() {
       <div className="w-full max-w-[400px]">
         {/* Logo/Brand */}
         <div className="text-center mb-8">
-          <Link href="/" className="inline-flex items-center gap-2 mb-2" aria-label="AutoHub หน้าหลัก">
+          <Link href="/" className="inline-flex items-center gap-2 mb-2" aria-label="Cars Center HUB หน้าหลัก">
             <div className="w-10 h-10 rounded-xl bg-slate-900 flex items-center justify-center shadow-sm">
               <svg className="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M8 17h8M8 17l-2-6h12l-2 6M8 17H6a2 2 0 01-2-2V9l2-4h12l2 4v6a2 2 0 01-2 2h-2" />
               </svg>
             </div>
+            <span className="text-2xl font-bold text-slate-900 tracking-tight">
+              Cars Center <span className="text-[#1e3a5f]">HUB</span>
+            </span>
           </Link>
           <h1 className="text-xl font-bold text-slate-900 tracking-tight">เข้าสู่ระบบหลังบ้าน</h1>
-          <p className="text-sm text-slate-500 mt-1">สำหรับผู้ดูแลระบบ AutoHub</p>
+          <p className="text-sm text-slate-500 mt-1">สำหรับผู้ดูแลระบบ Cars Center HUB</p>
         </div>
 
         {/* Card */}
@@ -132,7 +135,7 @@ export default function LoginPage() {
         </div>
         
         <p className="text-center text-xs text-slate-400 mt-6">
-          © {new Date().getFullYear()} AutoHub. สงวนลิขสิทธิ์
+          © {new Date().getFullYear()} Cars Center HUB. สงวนลิขสิทธิ์
         </p>
       </div>
     </div>

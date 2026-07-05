@@ -27,32 +27,44 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   title: {
-    default: "AutoHub — รถยนต์มือสองคุณภาพดี ราคาเป็นธรรม",
-    template: "%s — AutoHub",
+    default: "Cars Center HUB — รถยนต์มือสองคุณภาพดี ราคาเป็นธรรม",
+    template: "%s — Cars Center HUB",
   },
-  description:
-    "แหล่งรวมรถยนต์มือสองคุณภาพดี ราคาเป็นธรรม พร้อมเครื่องคำนวณค่างวดไฟแนนซ์และบริการจัดไฟแนนซ์ทุกรูปแบบ",
-  keywords: ["รถมือสอง", "รถยนต์มือสอง", "ซื้อรถ", "จัดไฟแนนซ์", "ค่างวดรถ", "AutoHub"],
-  robots: {
-    index: true,
-    follow: true,
-  },
+  description: "แพลตฟอร์มซื้อขายรถยนต์มือสองคุณภาพดี พร้อมบริการจัดไฟแนนซ์และรับประกันหลังการขาย",
+  keywords: ["รถมือสอง", "รถยนต์มือสอง", "ซื้อรถ", "จัดไฟแนนซ์", "ค่างวดรถ", "Cars Center HUB"],
+  authors: [{ name: "AutoHub Team" }],
   openGraph: {
     type: "website",
     locale: "th_TH",
-    siteName: "AutoHub",
-    title: "AutoHub — รถยนต์มือสองคุณภาพดี ราคาเป็นธรรม",
-    description:
-      "แหล่งรวมรถยนต์มือสองคุณภาพดี ราคาเป็นธรรม พร้อมเครื่องคำนวณค่างวดไฟแนนซ์",
+    url: process.env.NEXT_PUBLIC_SITE_URL || "https://autohub.co.th",
+    siteName: "Cars Center HUB",
+    title: "Cars Center HUB — รถยนต์มือสองคุณภาพดี ราคาเป็นธรรม",
+    description: "แพลตฟอร์มซื้อขายรถยนต์มือสองคุณภาพดี พร้อมบริการจัดไฟแนนซ์และรับประกันหลังการขาย",
+    images: [
+      {
+        url: "/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Cars Center HUB",
+      },
+    ],
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "Cars Center HUB — รถยนต์มือสองคุณภาพดี ราคาเป็นธรรม",
+    description: "แพลตฟอร์มซื้อขายรถยนต์มือสองคุณภาพดี พร้อมบริการจัดไฟแนนซ์และรับประกันหลังการขาย",
+    images: ["/og-image.jpg"],
+  },
+  manifest: "/site.webmanifest",
+  applicationName: "Cars Center HUB",
 };
 
 // Organization JSON-LD
 const organizationJsonLd = {
   "@context": "https://schema.org",
   "@type": "AutoDealer",
-  name: "AutoHub",
-  description: "แหล่งรวมรถยนต์มือสองคุณภาพดี ราคาเป็นธรรม",
+  name: "Cars Center HUB",
+  description: "แพลตฟอร์มซื้อขายรถยนต์มือสองคุณภาพดี พร้อมบริการจัดไฟแนนซ์และรับประกันหลังการขาย",
   address: {
     "@type": "PostalAddress",
     addressLocality: "กรุงเทพมหานคร",

@@ -8,14 +8,14 @@ export default function Footer() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8">
           {/* Brand */}
           <div className="sm:col-span-2 lg:col-span-1">
-            <Link href="/" className="flex items-center gap-2 mb-4" aria-label="AutoHub หน้าหลัก">
+            <Link href="/" className="flex items-center gap-2 mb-4" aria-label="Cars Center HUB หน้าหลัก">
               <div className="w-8 h-8 rounded-lg bg-slate-800 flex items-center justify-center">
                 <svg className="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M8 17h8M8 17l-2-6h12l-2 6M8 17H6a2 2 0 01-2-2V9l2-4h12l2 4v6a2 2 0 01-2 2h-2" />
                 </svg>
               </div>
-              <span className="text-lg font-bold text-white tracking-tight">
-                Auto<span className="text-blue-400">Hub</span>
+              <span className="text-xl font-bold text-white tracking-tight">
+                Cars Center <span className="text-blue-400">HUB</span>
               </span>
             </Link>
             <p className="text-sm leading-relaxed text-slate-500 max-w-xs">
@@ -103,7 +103,7 @@ export default function Footer() {
         {/* Bottom */}
         <div className="border-t border-slate-800/60 mt-10 pt-6 flex flex-col sm:flex-row justify-between items-center gap-4">
           <p className="text-xs text-slate-600">
-            © {new Date().getFullYear()} AutoHub. สงวนลิขสิทธิ์ทุกประการ.
+            © {new Date().getFullYear()} Cars Center HUB. สงวนลิขสิทธิ์ทุกประการ.
           </p>
           <div className="flex items-center gap-3">
             <a

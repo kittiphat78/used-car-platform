@@ -61,7 +61,6 @@ export default function ImageGallery({ images, alt }: GalleryProps) {
   return (
     <>
       <div>
-        {/* Main Image */}
         <div
           className="relative aspect-[4/3] rounded-2xl overflow-hidden bg-slate-100 shadow-lg mb-3 cursor-pointer group"
           onClick={() => setLightboxOpen(true)}
@@ -70,14 +69,19 @@ export default function ImageGallery({ images, alt }: GalleryProps) {
           aria-label={`ดูภาพขนาดเต็ม: ${alt} - ภาพที่ ${selectedIndex + 1}`}
           onKeyDown={(e) => e.key === 'Enter' && setLightboxOpen(true)}
         >
-          <Image
-            src={images[selectedIndex]}
-            alt={`${alt} - ภาพที่ ${selectedIndex + 1}`}
-            fill
-            className="object-cover transition-transform duration-500 group-hover:scale-105"
-            sizes="(max-width: 768px) 100vw, 50vw"
-            priority
-          />
+          {images.map((img, index) => (
+            <Image
+              key={img}
+              src={img}
+              alt={`${alt} - ภาพที่ ${index + 1}`}
+              fill
+              className={`object-cover transition-all duration-300 group-hover:scale-105 ${
+                index === selectedIndex ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'
+              }`}
+              sizes="(max-width: 768px) 100vw, 50vw"
+              priority={index === 0}
+            />
+          ))}
 
           {/* Image counter */}
           <div className="absolute bottom-3 right-3 px-3 py-1.5 rounded-lg bg-black/60 text-white text-xs font-medium flex items-center gap-1.5">
@@ -173,14 +177,19 @@ export default function ImageGallery({ images, alt }: GalleryProps) {
 
           {/* Image */}
           <div className="relative w-[90vw] h-[85vh]" onClick={(e) => e.stopPropagation()}>
-            <Image
-              src={images[selectedIndex]}
-              alt={`${alt} - ภาพที่ ${selectedIndex + 1}`}
-              fill
-              className="object-contain"
-              sizes="90vw"
-              priority
-            />
+            {images.map((img, index) => (
+              <Image
+                key={img}
+                src={img}
+                alt={`${alt} - ภาพที่ ${index + 1}`}
+                fill
+                className={`object-contain transition-opacity duration-300 ${
+                  index === selectedIndex ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'
+                }`}
+                sizes="90vw"
+                priority={index === 0}
+              />
+            ))}
           </div>
 
           {/* Navigation */}

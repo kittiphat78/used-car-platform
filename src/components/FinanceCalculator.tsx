@@ -76,8 +76,8 @@ export default function FinanceCalculator({ cashPrice = 0, minDown = 0 }: Calcul
       </p>
 
       <div className="space-y-5">
-        {/* Row 1: Price + Down */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          {/* Cash Price */}
           <div>
             <label className="input-label" htmlFor="cash-price">ราคารถ</label>
             <div className="relative">
@@ -94,6 +94,7 @@ export default function FinanceCalculator({ cashPrice = 0, minDown = 0 }: Calcul
             </div>
           </div>
 
+          {/* Down Payment */}
           <div>
             <label className="input-label" htmlFor="down-payment">
               เงินดาวน์ <span className="text-[#1e3a5f] font-bold">({downPercent}%)</span>
@@ -111,27 +112,25 @@ export default function FinanceCalculator({ cashPrice = 0, minDown = 0 }: Calcul
               <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-slate-400">บาท</span>
             </div>
           </div>
-        </div>
 
-        {/* Principal */}
-        <div>
-          <label className="input-label" htmlFor="principal">ยอดจัดไฟแนนซ์ (เงินต้น)</label>
-          <div className="relative">
-            <input
-              id="principal"
-              type="number"
-              value={principal || ''}
-              onChange={(e) => handlePrincipalChange(Number(e.target.value))}
-              className="input-field pr-12 font-semibold text-[#1e3a5f] bg-blue-50/40 border-blue-200 focus:border-blue-400"
-              min={0}
-              placeholder="ระบุยอดจัดไฟแนนซ์..."
-            />
-            <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-slate-400">บาท</span>
+          {/* Principal */}
+          <div>
+            <label className="input-label" htmlFor="principal">ยอดจัดไฟแนนซ์ (เงินต้น)</label>
+            <div className="relative">
+              <input
+                id="principal"
+                type="number"
+                value={principal || ''}
+                onChange={(e) => handlePrincipalChange(Number(e.target.value))}
+                className="input-field pr-12 font-semibold text-[#1e3a5f] bg-blue-50/40 border-blue-200 focus:border-blue-400"
+                min={0}
+                placeholder="ระบุยอดจัดไฟแนนซ์..."
+              />
+              <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-slate-400">บาท</span>
+            </div>
           </div>
-        </div>
 
-        {/* Row 2: Interest + Balloon */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          {/* Interest Rate */}
           <div>
             <label className="input-label" htmlFor="interest-rate">อัตราดอกเบี้ยต่อปี (%)</label>
             <input
@@ -146,6 +145,7 @@ export default function FinanceCalculator({ cashPrice = 0, minDown = 0 }: Calcul
             />
           </div>
 
+          {/* Balloon Payment */}
           <div>
             <label className="input-label" htmlFor="balloon-payment">
               บอลลูน <span className="text-slate-400 font-normal text-[11px]">ไม่บังคับ</span>

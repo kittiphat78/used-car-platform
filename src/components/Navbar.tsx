@@ -87,7 +87,7 @@ export default function Navbar() {
 
           {/* Mobile Menu Button */}
           <button
-            className="sm:hidden btn-icon"
+            className="sm:!hidden btn-icon"
             onClick={() => setMobileMenuOpen(true)}
             aria-label="เปิดเมนู"
             aria-expanded={mobileMenuOpen}

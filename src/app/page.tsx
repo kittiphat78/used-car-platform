@@ -101,7 +101,7 @@ export default async function HomePage({
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12" id="listings" aria-labelledby="listings-heading">
         {/* Filter Bar */}
         <form className="section-card mb-8">
-          <div className="grid grid-cols-1 sm:grid-cols-[1fr_1fr_1fr_auto] gap-4 items-end">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-end">
             <div>
               <label className="input-label" htmlFor="filter-brand">ยี่ห้อรถ</label>
               <select

@@ -29,12 +29,12 @@ export default function Footer() {
             <h4 className="text-white font-semibold mb-4 text-sm">เมนู</h4>
             <ul className="space-y-2.5 text-sm">
               <li>
-                <Link href="/" className="hover:text-white transition-colors">
+                <Link href="/" className="block hover:text-white transition-colors">
                   หน้าหลัก
                 </Link>
               </li>
               <li>
-                <Link href="/financing" className="hover:text-white transition-colors">
+                <Link href="/financing" className="block hover:text-white transition-colors">
                   สินเชื่อรถยนต์
                 </Link>
               </li>
@@ -46,17 +46,17 @@ export default function Footer() {
             <h4 className="text-white font-semibold mb-4 text-sm">บริการ</h4>
             <ul className="space-y-2.5 text-sm">
               <li>
-                <Link href="/financing#documents" className="hover:text-white transition-colors">
+                <Link href="/financing#documents" className="block hover:text-white transition-colors">
                   เอกสารที่ต้องเตรียม
                 </Link>
               </li>
               <li>
-                <Link href="/financing#process" className="hover:text-white transition-colors">
+                <Link href="/financing#process" className="block hover:text-white transition-colors">
                   ขั้นตอนขอสินเชื่อ
                 </Link>
               </li>
               <li>
-                <Link href="/financing#faq" className="hover:text-white transition-colors">
+                <Link href="/financing#faq" className="block hover:text-white transition-colors">
                   คำถามที่พบบ่อย
                 </Link>
               </li>

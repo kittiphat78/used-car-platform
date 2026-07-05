@@ -1,36 +1,64 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🚗 Cars Center HUB
 
-## Getting Started
+แพลตฟอร์มซื้อ-ขายและจัดการรถยนต์มือสองแบบครบวงจร (Used Car Dealership & Broker Platform) ที่ออกแบบมาเพื่อนายหน้าขายรถยนต์และเต็นท์รถโดยเฉพาะ มาพร้อมกับระบบหน้าร้านสำหรับลูกค้า (Storefront) และระบบจัดการหลังบ้าน (Admin Dashboard) ที่ทรงพลัง
 
-First, run the development server:
+![Next.js](https://img.shields.io/badge/Next.js-14+-black?style=for-the-badge&logo=next.js)
+![TailwindCSS](https://img.shields.io/badge/TailwindCSS-3-38B2AC?style=for-the-badge&logo=tailwind-css)
+![Supabase](https://img.shields.io/badge/Supabase-Database-3ECF8E?style=for-the-badge&logo=supabase)
+![TypeScript](https://img.shields.io/badge/TypeScript-Ready-3178C6?style=for-the-badge&logo=typescript)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## ✨ ฟีเจอร์เด่น (Key Features)
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### สำหรับลูกค้า (Public Storefront)
+- **ระบบค้นหาและกรองรถยนต์:** ค้นหารถที่ต้องการได้อย่างรวดเร็ว พร้อมแสดงสถานะ (พร้อมขาย, จองแล้ว, ขายแล้ว)
+- **หน้ารายละเอียดรถที่สวยงาม:** แสดงข้อมูลสเปครถอย่างครบถ้วน (ยี่ห้อ, รุ่น, ปี, ไมล์, ฯลฯ) พร้อมระบบแกลลอรี่รูปภาพที่ลื่นไหล
+- **เครื่องคำนวณค่างวด (Finance Calculator):** ช่วยลูกค้าคำนวณยอดจัดไฟแนนซ์ ดอกเบี้ย และค่างวดรายเดือนได้แบบเรียลไทม์ (เลือกกรอกเงินดาวน์เป็น % หรือจำนวนเงินก็ได้)
+- **ระบบ SEO ขั้นสูง:** โครงสร้างเว็บรองรับ SEO เต็มรูปแบบ ช่วยให้ติดหน้าแรก Google ได้ง่ายขึ้น
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### สำหรับผู้ดูแลระบบ / นายหน้า (Admin Dashboard)
+- **ระบบจัดการสต็อกรถ:** เพิ่ม, แก้ไข, และอัปเดตข้อมูลรถยนต์ได้อย่างละเอียด (อัปโหลดรูปภาพทีละหลายรูปได้ทันที)
+- **ระบบบันทึกแหล่งที่มา (Tent Tracking):** สามารถจดบันทึกได้ว่ารถแต่ละคันรับมาจาก "เต็นท์" ไหน (ข้อมูลนี้จะถูกเก็บเป็นความลับ เห็นเฉพาะแอดมินเท่านั้น ป้องกันลูกค้าข้ามไปติดต่อเต็นท์โดยตรง)
+- **ระบบจัดการสถานะ:** เปลี่ยนสถานะรถ (ร่าง, พร้อมขาย, จองแล้ว, ขายแล้ว) ได้อย่างง่ายดาย
+- **ระบบ Authentication ปลอดภัย:** ล็อกอินเข้าสู่ระบบหลังบ้านด้วยเทคโนโลยี JWT/Session ผ่าน Supabase
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 🛠️ เทคโนโลยีที่ใช้ (Tech Stack)
+- **Frontend:** Next.js (App Router), React, Tailwind CSS, TypeScript
+- **Backend & Database:** Supabase (PostgreSQL)
+- **Storage:** Supabase Storage (สำหรับการจัดการรูปภาพรถยนต์)
+- **Authentication:** Supabase Auth
 
-## Learn More
+## 🚀 วิธีการติดตั้งและรันโปรเจกต์ (Getting Started)
 
-To learn more about Next.js, take a look at the following resources:
+1. **โคลนโปรเจกต์ (Clone the repository)**
+   ```bash
+   git clone https://github.com/kittiphat78/used-car-platform.git
+   cd used-car-platform
+   ```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+2. **ติดตั้ง Dependencies**
+   ```bash
+   npm install
+   ```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+3. **ตั้งค่า Environment Variables**
+   สร้างไฟล์ `.env.local` ในโฟลเดอร์ root และใส่ค่าของ Supabase ลงไป:
+   ```env
+   NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
+   NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
+   NEXT_PUBLIC_SITE_URL=http://localhost:3000
+   ```
 
-## Deploy on Vercel
+4. **รันเซิร์ฟเวอร์ (Run Development Server)**
+   ```bash
+   npm run dev
+   ```
+   จากนั้นเปิดบราวเซอร์ไปที่ [http://localhost:3000](http://localhost:3000)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 🗄️ โครงสร้างฐานข้อมูลเบื้องต้น (Database Setup)
+โปรเจกต์นี้จำเป็นต้องมีตาราง `cars` และ Bucket สำหรับเก็บรูปภาพ
+- รันโค้ด SQL จากในโฟลเดอร์ `supabase/migrations/` ใน SQL Editor ของ Supabase เพื่อสร้างและอัปเดตฐานข้อมูลให้พร้อมใช้งาน
+- อย่าลืมสร้าง Storage Bucket ชื่อ `car-images` และตั้งค่าให้เป็น Public
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+
+**© Cars Center HUB** - สงวนลิขสิทธิ์ทุกประการ

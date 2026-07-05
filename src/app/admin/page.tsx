@@ -132,6 +132,7 @@ export default function AdminDashboardPage() {
 
   const handleLogout = async () => {
     await supabase.auth.signOut();
+    document.cookie = 'autohub-token=; path=/; max-age=0';
     router.push('/login');
   };
 

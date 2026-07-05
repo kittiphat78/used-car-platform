@@ -16,7 +16,7 @@ export default function LoginPage() {
     setLoading(true);
     setError('');
 
-    const { error: authError } = await supabase.auth.signInWithPassword({
+    const { data, error: authError } = await supabase.auth.signInWithPassword({
       email,
       password,
     });
@@ -25,6 +25,10 @@ export default function LoginPage() {
       setError('อีเมลหรือรหัสผ่านไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง');
       setLoading(false);
       return;
+    }
+
+    if (data?.session) {
+      document.cookie = `autohub-token=${data.session.access_token}; path=/; max-age=86400; SameSite=Lax`;
     }
 
     router.push('/admin');

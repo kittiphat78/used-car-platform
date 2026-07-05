@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useCallback, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import Image from 'next/image';
 
 interface GalleryProps {
@@ -146,7 +147,7 @@ export default function ImageGallery({ images, alt }: GalleryProps) {
       </div>
 
       {/* Lightbox */}
-      {lightboxOpen && (
+      {lightboxOpen && typeof document !== 'undefined' && createPortal(
         <div
           className="lightbox-overlay"
           onClick={() => setLightboxOpen(false)}
@@ -205,7 +206,8 @@ export default function ImageGallery({ images, alt }: GalleryProps) {
               </button>
             </>
           )}
-        </div>
+        </div>,
+        document.body
       )}
     </>
   );

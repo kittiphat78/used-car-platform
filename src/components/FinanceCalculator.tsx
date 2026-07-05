@@ -12,6 +12,7 @@ interface CalculatorProps {
 export default function FinanceCalculator({ cashPrice = 0, minDown = 0 }: CalculatorProps) {
   const [localCashPrice, setLocalCashPrice] = useState(cashPrice);
   const [downPayment, setDownPayment] = useState(minDown);
+  const [downInputType, setDownInputType] = useState<'amount' | 'percent'>('percent');
   const [principal, setPrincipal] = useState(Math.max(0, cashPrice - minDown));
   
   const [interestRate, setInterestRate] = useState(DEFAULT_INTEREST_RATE);
@@ -26,8 +27,14 @@ export default function FinanceCalculator({ cashPrice = 0, minDown = 0 }: Calcul
 
   const handleDownChange = (val: number) => {
     const newVal = Math.max(0, val);
-    setDownPayment(newVal);
-    setPrincipal(Math.max(0, localCashPrice - newVal));
+    let newDown = newVal;
+    
+    if (downInputType === 'percent') {
+      newDown = Math.round((newVal / 100) * localCashPrice);
+    }
+    
+    setDownPayment(newDown);
+    setPrincipal(Math.max(0, localCashPrice - newDown));
   };
 
   const handlePrincipalChange = (val: number) => {
@@ -66,7 +73,10 @@ export default function FinanceCalculator({ cashPrice = 0, minDown = 0 }: Calcul
     };
   }, [principal, interestRate, months, balloonPayment]);
 
-  const downPercent = localCashPrice > 0 ? ((downPayment / localCashPrice) * 100).toFixed(0) : '0';
+  const downPercentStr = localCashPrice > 0 ? ((downPayment / localCashPrice) * 100).toFixed(1).replace(/\.0$/, '') : '0';
+  const displayDownValue = downInputType === 'percent' 
+    ? (localCashPrice > 0 ? Number(((downPayment / localCashPrice) * 100).toFixed(2)) : 0)
+    : downPayment;
 
   return (
     <div id="finance-calculator">
@@ -96,20 +106,47 @@ export default function FinanceCalculator({ cashPrice = 0, minDown = 0 }: Calcul
 
           {/* Down Payment */}
           <div>
-            <label className="input-label" htmlFor="down-payment">
-              เงินดาวน์ <span className="text-[#1e3a5f] font-bold">({downPercent}%)</span>
-            </label>
+            <div className="flex items-center justify-between mb-1.5">
+              <label className="input-label !mb-0" htmlFor="down-payment">
+                เงินดาวน์ 
+                {downInputType === 'amount' && (
+                   <span className="text-slate-400 font-normal ml-1">({downPercentStr}%)</span>
+                )}
+                {downInputType === 'percent' && (
+                   <span className="text-slate-400 font-normal ml-1">({formatPrice(downPayment)} ฿)</span>
+                )}
+              </label>
+              <div className="flex bg-slate-100 rounded-lg p-0.5">
+                <button
+                  type="button"
+                  onClick={() => setDownInputType('percent')}
+                  className={`px-2 py-0.5 text-[10px] font-medium rounded-md transition-colors ${downInputType === 'percent' ? 'bg-white text-blue-600 shadow-sm' : 'text-slate-500 hover:text-slate-700'}`}
+                >
+                  %
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setDownInputType('amount')}
+                  className={`px-2 py-0.5 text-[10px] font-medium rounded-md transition-colors ${downInputType === 'amount' ? 'bg-white text-blue-600 shadow-sm' : 'text-slate-500 hover:text-slate-700'}`}
+                >
+                  บาท
+                </button>
+              </div>
+            </div>
             <div className="relative">
               <input
                 id="down-payment"
                 type="number"
-                value={downPayment || ''}
+                value={displayDownValue || ''}
                 onChange={(e) => handleDownChange(Number(e.target.value))}
                 className="input-field pr-12"
                 min={0}
-                placeholder="ระบุเงินดาวน์..."
+                max={downInputType === 'percent' ? 100 : localCashPrice}
+                placeholder={downInputType === 'percent' ? "ระบุ %..." : "ระบุเงินดาวน์..."}
               />
-              <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-slate-400">บาท</span>
+              <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-slate-400">
+                {downInputType === 'percent' ? '%' : 'บาท'}
+              </span>
             </div>
           </div>
 

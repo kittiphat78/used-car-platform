@@ -65,7 +65,7 @@ export default function LoginPage() {
             </div>
           )}
 
-          <form onSubmit={handleSubmit} className="space-y-5">
+          <form action="#" onSubmit={handleSubmit} className="space-y-5">
             <div>
               <label className="input-label" htmlFor="email">อีเมล</label>
               <input
@@ -77,7 +77,7 @@ export default function LoginPage() {
                 onChange={(e) => setEmail(e.target.value)}
                 className="input-field"
                 placeholder="admin@example.com"
-                autoComplete="email"
+                autoComplete="username"
               />
             </div>
 

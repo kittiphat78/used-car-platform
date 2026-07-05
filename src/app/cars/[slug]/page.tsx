@@ -51,13 +51,14 @@ export default async function CarDetailPage({
 }) {
   const { slug } = await params;
 
-  const { data: car } = await supabase
+  const { data: car, error } = await supabase
     .from('cars')
     .select('*')
     .eq('slug', slug)
     .single();
 
   if (!car) {
+    console.error('Car not found for slug:', slug, 'Error:', error);
     notFound();
   }
 

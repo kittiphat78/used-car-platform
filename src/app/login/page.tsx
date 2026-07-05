@@ -8,6 +8,7 @@ export default function LoginPage() {
   const router = useRouter();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [rememberMe, setRememberMe] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
@@ -28,7 +29,9 @@ export default function LoginPage() {
     }
 
     if (data?.session) {
-      document.cookie = `autohub-token=${data.session.access_token}; path=/; max-age=86400; SameSite=Lax`;
+      localStorage.setItem('autohub-remember-me', rememberMe.toString());
+      const maxAge = rememberMe ? 'max-age=2592000;' : ''; // 30 days or session cookie
+      document.cookie = `autohub-token=${data.session.access_token}; path=/; ${maxAge} SameSite=Lax`;
     }
 
     router.push('/admin');
@@ -93,6 +96,20 @@ export default function LoginPage() {
                   placeholder="••••••••"
                   autoComplete="current-password"
                 />
+              </div>
+
+              <div className="flex items-center">
+                <input
+                  id="remember-me"
+                  name="remember-me"
+                  type="checkbox"
+                  checked={rememberMe}
+                  onChange={(e) => setRememberMe(e.target.checked)}
+                  className="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded cursor-pointer"
+                />
+                <label htmlFor="remember-me" className="ml-2 block text-sm text-slate-700 cursor-pointer">
+                  จดจำการเข้าสู่ระบบ
+                </label>
               </div>
 
               <button

@@ -21,7 +21,6 @@ export default function FinanceCalculator({ cashPrice = 0, minDown = 0 }: Calcul
   const handlePriceChange = (val: number) => {
     const newVal = Math.max(0, val);
     setLocalCashPrice(newVal);
-    // Keep down payment the same, adjust principal
     setPrincipal(Math.max(0, newVal - downPayment));
   };
 
@@ -71,88 +70,68 @@ export default function FinanceCalculator({ cashPrice = 0, minDown = 0 }: Calcul
 
   return (
     <div id="finance-calculator">
-      {/* Header */}
-      <div className="flex items-start gap-3 mb-6">
-        <div className="w-10 h-10 rounded-xl bg-blue-50 flex items-center justify-center flex-shrink-0">
-          <svg className="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
-          </svg>
-        </div>
-        <div className="flex-1 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div>
-            <h3 className="text-lg font-bold text-slate-800">
-              เครื่องคำนวณค่างวดไฟแนนซ์
-            </h3>
-            <p className="text-sm text-slate-500">
-              คำนวณแบบ Flat Rate (รวม VAT 7%) ลิงก์ทุกค่าอัตโนมัติ
-            </p>
-          </div>
-        </div>
-      </div>
+      {/* Subtitle */}
+      <p className="text-xs text-slate-400 mb-6">
+        คำนวณแบบ Flat Rate (รวม VAT 7%) — ลิงก์ทุกค่าอัตโนมัติ
+      </p>
 
-      <div className="space-y-6">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {/* Cash Price */}
+      <div className="space-y-5">
+        {/* Row 1: Price + Down */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className="input-label" htmlFor="cash-price">
-              ราคารถ
-            </label>
-            <div className="flex gap-3 items-center">
+            <label className="input-label" htmlFor="cash-price">ราคารถ</label>
+            <div className="relative">
               <input
                 id="cash-price"
                 type="number"
                 value={localCashPrice || ''}
                 onChange={(e) => handlePriceChange(Number(e.target.value))}
-                className="input-field flex-1 text-lg font-medium"
+                className="input-field pr-12"
                 min={0}
                 placeholder="ระบุราคารถ..."
               />
-              <span className="text-sm text-slate-400 whitespace-nowrap">บาท</span>
+              <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-slate-400">บาท</span>
             </div>
           </div>
 
-          {/* Down Payment */}
           <div>
             <label className="input-label" htmlFor="down-payment">
-              เงินดาวน์
-              <span className="ml-2 text-[#1e3a5f] font-bold">({downPercent}%)</span>
+              เงินดาวน์ <span className="text-[#1e3a5f] font-bold">({downPercent}%)</span>
             </label>
-            <div className="flex gap-3 items-center">
+            <div className="relative">
               <input
                 id="down-payment"
                 type="number"
                 value={downPayment || ''}
                 onChange={(e) => handleDownChange(Number(e.target.value))}
-                className="input-field flex-1 text-lg font-medium"
+                className="input-field pr-12"
                 min={0}
                 placeholder="ระบุเงินดาวน์..."
               />
-              <span className="text-sm text-slate-400 whitespace-nowrap">บาท</span>
+              <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-slate-400">บาท</span>
             </div>
           </div>
         </div>
 
-        {/* Principal (Finance Amount) */}
+        {/* Principal */}
         <div>
-          <label className="input-label" htmlFor="principal">
-            ยอดจัดไฟแนนซ์ (เงินต้น)
-          </label>
-          <div className="flex gap-3 items-center">
+          <label className="input-label" htmlFor="principal">ยอดจัดไฟแนนซ์ (เงินต้น)</label>
+          <div className="relative">
             <input
               id="principal"
               type="number"
               value={principal || ''}
               onChange={(e) => handlePrincipalChange(Number(e.target.value))}
-              className="input-field flex-1 text-lg font-bold text-blue-700 bg-blue-50/50 border-blue-200"
+              className="input-field pr-12 font-semibold text-[#1e3a5f] bg-blue-50/40 border-blue-200 focus:border-blue-400"
               min={0}
               placeholder="ระบุยอดจัดไฟแนนซ์..."
             />
-            <span className="text-sm text-slate-400 whitespace-nowrap">บาท</span>
+            <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-slate-400">บาท</span>
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {/* Interest Rate */}
+        {/* Row 2: Interest + Balloon */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label className="input-label" htmlFor="interest-rate">อัตราดอกเบี้ยต่อปี (%)</label>
             <input
@@ -167,23 +146,21 @@ export default function FinanceCalculator({ cashPrice = 0, minDown = 0 }: Calcul
             />
           </div>
 
-          {/* Balloon Payment */}
           <div>
             <label className="input-label" htmlFor="balloon-payment">
-              บอลลูน (ค้างจ่ายงวดสุดท้าย)
-              <span className="text-slate-400 font-normal ml-1">ไม่บังคับ</span>
+              บอลลูน <span className="text-slate-400 font-normal text-[11px]">ไม่บังคับ</span>
             </label>
-            <div className="flex gap-3 items-center">
+            <div className="relative">
               <input
                 id="balloon-payment"
                 type="number"
                 value={balloonPayment || ''}
                 onChange={(e) => setBalloonPayment(Math.max(0, Number(e.target.value)))}
-                className="input-field flex-1"
+                className="input-field pr-12"
                 min={0}
                 placeholder="0"
               />
-              <span className="text-sm text-slate-400 whitespace-nowrap">บาท</span>
+              <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-slate-400">บาท</span>
             </div>
           </div>
         </div>
@@ -203,48 +180,47 @@ export default function FinanceCalculator({ cashPrice = 0, minDown = 0 }: Calcul
                 aria-label={`${term.label} (${term.years})`}
               >
                 <div className="font-bold text-sm">{term.months}</div>
-                <div className="text-xs opacity-70 mt-0.5">{term.years}</div>
+                <div className="text-[11px] opacity-70 mt-0.5">{term.years}</div>
               </button>
             ))}
           </div>
         </div>
       </div>
 
-      {/* Results */}
+      {/* ─── Results ─── */}
       <div className="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-3">
+        {/* Primary: Monthly Installment */}
         <div className="metric-card metric-card-primary col-span-2 sm:col-span-1">
-          <p className="text-xs font-medium text-blue-300 mb-1">ค่างวด/เดือน</p>
-          <p className="text-2xl sm:text-3xl font-extrabold">
+          <p className="text-[11px] font-medium text-blue-300 mb-1 uppercase tracking-wide">ค่างวด/เดือน</p>
+          <p className="text-2xl font-extrabold">
             {formatPrice(calculations.monthlyInstallment)}
           </p>
         </div>
         <div className="metric-card metric-card-secondary">
-          <p className="text-xs font-medium text-slate-500 mb-1">ยอดจัดไฟแนนซ์</p>
-          <p className="text-lg sm:text-xl font-bold text-slate-700">
+          <p className="text-[11px] font-medium text-slate-500 mb-1">ยอดจัดไฟแนนซ์</p>
+          <p className="text-lg font-bold text-slate-700">
             {formatPrice(calculations.financeAmount)}
           </p>
         </div>
         <div className="metric-card metric-card-secondary">
-          <p className="text-xs font-medium text-slate-500 mb-1">ดอกเบี้ยรวม</p>
-          <p className="text-lg sm:text-xl font-bold text-slate-700">
+          <p className="text-[11px] font-medium text-slate-500 mb-1">ดอกเบี้ยรวม</p>
+          <p className="text-lg font-bold text-slate-700">
             {formatPrice(calculations.totalInterest)}
           </p>
         </div>
         <div className="metric-card metric-card-secondary col-span-2 sm:col-span-1">
-          <p className="text-xs font-medium text-slate-500 mb-1">ยอดชำระทั้งหมด</p>
-          <p className="text-lg sm:text-xl font-bold text-slate-700">
+          <p className="text-[11px] font-medium text-slate-500 mb-1">ยอดชำระทั้งหมด</p>
+          <p className="text-lg font-bold text-slate-700">
             {formatPrice(calculations.totalPayment)}
           </p>
         </div>
       </div>
 
       {/* Disclaimer */}
-      <div className="mt-4 px-4 py-3 bg-slate-50 rounded-xl border border-slate-100">
-        <p className="text-xs text-slate-400 text-center leading-relaxed">
-          ⚠️ ผลลัพธ์เป็นการประมาณการเบื้องต้นเท่านั้น อัตราดอกเบี้ยและเงื่อนไขจริง
-          อาจแตกต่างตามนโยบายของสถาบันการเงินแต่ละแห่ง กรุณาติดต่อเราเพื่อรับข้อเสนอที่ดีที่สุด
-        </p>
-      </div>
+      <p className="mt-4 text-[11px] text-slate-400 text-center leading-relaxed">
+        ⚠️ ผลลัพธ์เป็นการประมาณการเบื้องต้นเท่านั้น อัตราดอกเบี้ยและเงื่อนไขจริง
+        อาจแตกต่างตามนโยบายของสถาบันการเงินแต่ละแห่ง
+      </p>
     </div>
   );
 }

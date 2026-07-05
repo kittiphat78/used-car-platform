@@ -9,12 +9,10 @@ export default function Navbar() {
   const isAdmin = pathname.startsWith('/admin');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  // Close mobile menu on route change
   useEffect(() => {
     setMobileMenuOpen(false);
   }, [pathname]);
 
-  // Prevent body scroll when menu is open
   useEffect(() => {
     if (mobileMenuOpen) {
       document.body.style.overflow = 'hidden';
@@ -25,8 +23,8 @@ export default function Navbar() {
   }, [mobileMenuOpen]);
 
   const navLinks = [
-    { href: '/', label: 'หน้าหลัก', icon: '🏠' },
-    { href: '/financing', label: 'สินเชื่อรถยนต์', icon: '💰' },
+    { href: '/', label: 'หน้าหลัก' },
+    { href: '/financing', label: 'สินเชื่อรถยนต์' },
   ];
 
   const isActive = (href: string) => {
@@ -39,48 +37,50 @@ export default function Navbar() {
       <a href="#main-content" className="skip-to-content">
         ข้ามไปยังเนื้อหาหลัก
       </a>
-      <header className="sticky top-0 z-50 glass border-b border-white/20" role="banner">
+      <header
+        className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/80"
+        role="banner"
+      >
         <nav
           className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between"
           aria-label="เมนูหลัก"
         >
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2.5 group" aria-label="AutoHub หน้าหลัก">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#0f1b2d] to-[#2c5282] flex items-center justify-center shadow-md group-hover:shadow-lg transition-shadow">
-              <svg className="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+            <div className="w-8 h-8 rounded-lg bg-[#0f1b2d] flex items-center justify-center">
+              <svg className="w-4.5 h-4.5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M8 17h8M8 17l-2-6h12l-2 6M8 17H6a2 2 0 01-2-2V9l2-4h12l2 4v6a2 2 0 01-2 2h-2" />
               </svg>
             </div>
-            <span className="text-xl font-bold text-slate-800 tracking-tight">
+            <span className="text-lg font-bold text-slate-900 tracking-tight">
               Auto<span className="text-[#1e3a5f]">Hub</span>
             </span>
           </Link>
 
-          {/* Desktop Nav Links */}
+          {/* Desktop Nav */}
           <div className="hidden sm:flex items-center gap-1">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className={`px-4 py-2 rounded-xl text-sm font-medium transition-all ${
+                className={`px-3.5 py-2 rounded-lg text-sm font-medium transition-colors ${
                   isActive(link.href)
-                    ? 'bg-[#0f1b2d] text-white shadow-md'
-                    : 'text-slate-600 hover:bg-slate-100 hover:text-slate-800'
+                    ? 'bg-slate-100 text-slate-900'
+                    : 'text-slate-500 hover:text-slate-800 hover:bg-slate-50'
                 }`}
               >
-                <span className="mr-1.5">{link.icon}</span>
                 {link.label}
               </Link>
             ))}
+            <div className="w-px h-5 bg-slate-200 mx-1.5" />
             <Link
               href="/admin"
-              className={`px-4 py-2 rounded-xl text-sm font-medium transition-all ${
+              className={`px-3.5 py-2 rounded-lg text-sm font-medium transition-colors ${
                 isAdmin
-                  ? 'bg-[#0f1b2d] text-white shadow-md'
-                  : 'text-slate-600 hover:bg-slate-100 hover:text-slate-800'
+                  ? 'bg-slate-100 text-slate-900'
+                  : 'text-slate-500 hover:text-slate-800 hover:bg-slate-50'
               }`}
             >
-              <span className="mr-1.5">⚙️</span>
               จัดการระบบ
             </Link>
           </div>
@@ -92,14 +92,14 @@ export default function Navbar() {
             aria-label="เปิดเมนู"
             aria-expanded={mobileMenuOpen}
           >
-            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
             </svg>
           </button>
         </nav>
       </header>
 
-      {/* Mobile Menu Overlay */}
+      {/* Mobile Menu */}
       {mobileMenuOpen && (
         <>
           <div
@@ -108,50 +108,46 @@ export default function Navbar() {
             aria-hidden="true"
           />
           <div className="mobile-menu-panel" role="dialog" aria-label="เมนูนำทาง">
-            {/* Close Button */}
             <div className="flex justify-between items-center mb-8">
-              <span className="text-lg font-bold text-slate-800">เมนู</span>
+              <span className="text-base font-bold text-slate-900">เมนู</span>
               <button
                 className="btn-icon"
                 onClick={() => setMobileMenuOpen(false)}
                 aria-label="ปิดเมนู"
               >
-                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
                 </svg>
               </button>
             </div>
 
-            {/* Mobile Nav Links */}
-            <div className="flex flex-col gap-2">
+            <div className="flex flex-col gap-1">
               {navLinks.map((link) => (
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`flex items-center gap-3 px-4 py-3.5 rounded-xl text-base font-medium transition-all ${
+                  className={`px-4 py-3 rounded-lg text-sm font-medium transition-colors ${
                     isActive(link.href)
-                      ? 'bg-[#0f1b2d] text-white shadow-md'
-                      : 'text-slate-700 hover:bg-slate-100'
+                      ? 'bg-slate-100 text-slate-900'
+                      : 'text-slate-600 hover:bg-slate-50'
                   }`}
                   onClick={() => setMobileMenuOpen(false)}
                 >
-                  <span className="text-lg">{link.icon}</span>
                   {link.label}
                 </Link>
               ))}
 
-              <div className="border-t border-slate-100 my-3" />
+              <div className="border-t border-slate-100 my-2" />
 
               <Link
                 href="/admin"
-                className={`flex items-center gap-3 px-4 py-3.5 rounded-xl text-base font-medium transition-all ${
+                className={`px-4 py-3 rounded-lg text-sm font-medium transition-colors ${
                   isAdmin
-                    ? 'bg-[#0f1b2d] text-white shadow-md'
-                    : 'text-slate-700 hover:bg-slate-100'
+                    ? 'bg-slate-100 text-slate-900'
+                    : 'text-slate-600 hover:bg-slate-50'
                 }`}
                 onClick={() => setMobileMenuOpen(false)}
               >
-                <span className="text-lg">⚙️</span>
                 จัดการระบบ
               </Link>
             </div>

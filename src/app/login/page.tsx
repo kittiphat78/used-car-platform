@@ -70,6 +70,7 @@ export default function LoginPage() {
               <label className="input-label" htmlFor="email">อีเมล</label>
               <input
                 id="email"
+                name="email"
                 type="email"
                 required
                 value={email}
@@ -86,6 +87,7 @@ export default function LoginPage() {
               </div>
               <input
                 id="password"
+                name="password"
                 type="password"
                 required
                 value={password}

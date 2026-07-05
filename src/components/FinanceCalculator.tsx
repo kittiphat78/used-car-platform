@@ -188,11 +188,11 @@ export default function FinanceCalculator({ cashPrice = 0, minDown = 0 }: Calcul
       </div>
 
       {/* ─── Results ─── */}
-      <div className="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-3">
+      <div className="mt-8 grid grid-cols-2 gap-3">
         {/* Primary: Monthly Installment */}
-        <div className="metric-card metric-card-primary col-span-2 sm:col-span-1">
+        <div className="metric-card metric-card-primary col-span-2">
           <p className="text-[11px] font-medium text-blue-300 mb-1 uppercase tracking-wide">ค่างวด/เดือน</p>
-          <p className="text-2xl font-extrabold">
+          <p className="text-3xl font-extrabold">
             {formatPrice(calculations.monthlyInstallment)}
           </p>
         </div>
@@ -208,7 +208,7 @@ export default function FinanceCalculator({ cashPrice = 0, minDown = 0 }: Calcul
             {formatPrice(calculations.totalInterest)}
           </p>
         </div>
-        <div className="metric-card metric-card-secondary col-span-2 sm:col-span-1">
+        <div className="metric-card metric-card-secondary col-span-2">
           <p className="text-[11px] font-medium text-slate-500 mb-1">ยอดชำระทั้งหมด</p>
           <p className="text-lg font-bold text-slate-700">
             {formatPrice(calculations.totalPayment)}

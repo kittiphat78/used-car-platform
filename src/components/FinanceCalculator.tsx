@@ -106,17 +106,17 @@ export default function FinanceCalculator({ cashPrice = 0, minDown = 0 }: Calcul
 
           {/* Down Payment */}
           <div>
-            <div className="flex items-center justify-between mb-1.5">
-              <label className="input-label !mb-0" htmlFor="down-payment">
+            <div className="flex items-center justify-between mb-1.5 gap-2">
+              <label className="input-label !mb-0 truncate" htmlFor="down-payment">
                 เงินดาวน์ 
                 {downInputType === 'amount' && (
                    <span className="text-slate-400 font-normal ml-1">({downPercentStr}%)</span>
                 )}
                 {downInputType === 'percent' && (
-                   <span className="text-slate-400 font-normal ml-1">({formatPrice(downPayment)} ฿)</span>
+                   <span className="text-slate-400 font-normal ml-1">({formatPrice(downPayment)})</span>
                 )}
               </label>
-              <div className="flex bg-slate-100 rounded-lg p-0.5">
+              <div className="flex bg-slate-100 rounded-lg p-0.5 flex-shrink-0">
                 <button
                   type="button"
                   onClick={() => setDownInputType('percent')}

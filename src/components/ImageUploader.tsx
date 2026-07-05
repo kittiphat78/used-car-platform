@@ -34,15 +34,15 @@ export default function ImageUploader({ onFilesReady }: ImageUploaderProps) {
         }
       }
 
-      setPreviews((prev) => {
-        const updated = [...prev, ...newPreviews];
-        onFilesReady(updated.map((p) => p.file));
-        return updated;
-      });
+      setPreviews((prev) => [...prev, ...newPreviews]);
       setCompressing(false);
     },
-    [onFilesReady]
+    []
   );
+
+  React.useEffect(() => {
+    onFilesReady(previews.map((p) => p.file));
+  }, [previews, onFilesReady]);
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files) {
@@ -61,9 +61,7 @@ export default function ImageUploader({ onFilesReady }: ImageUploaderProps) {
   const removeImage = (index: number) => {
     setPreviews((prev) => {
       URL.revokeObjectURL(prev[index].url);
-      const updated = prev.filter((_, i) => i !== index);
-      onFilesReady(updated.map((p) => p.file));
-      return updated;
+      return prev.filter((_, i) => i !== index);
     });
   };
 

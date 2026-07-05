@@ -108,8 +108,9 @@ export interface Car {
   status: CarStatus;
   slug: string;
 
-  // Notes
+  // Notes & Tracking
   note?: string;
+  tent?: string;
 }
 
 // ---------- Helper Types ----------

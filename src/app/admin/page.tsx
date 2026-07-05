@@ -307,6 +307,7 @@ export default function AdminDashboardPage() {
                   <th>ปี</th>
                   <th>ราคา</th>
                   <th>สถานะ</th>
+                  <th>เต็นท์รถ</th>
                   <th>จัดการ</th>
                 </tr>
               </thead>
@@ -366,6 +367,15 @@ export default function AdminDashboardPage() {
                         >
                           {stConfig.icon} {stConfig.label}
                         </button>
+                      </td>
+                      <td>
+                        {car.tent ? (
+                          <span className="inline-flex items-center px-2 py-1 rounded-md bg-slate-100 text-slate-600 text-xs font-medium border border-slate-200 shadow-sm">
+                            🎪 {car.tent}
+                          </span>
+                        ) : (
+                          <span className="text-slate-400 text-xs">-</span>
+                        )}
                       </td>
                       <td>
                         <div className="flex items-center gap-2">

@@ -44,8 +44,9 @@ export default function AddCarPage() {
   // Condition
   const [condition, setCondition] = useState<CarCondition>({});
 
-  // Notes
+  // Notes & Tracking
   const [note, setNote] = useState('');
+  const [tent, setTent] = useState('');
 
   // Images & Status
   const [files, setFiles] = useState<File[]>([]);
@@ -78,7 +79,7 @@ export default function AddCarPage() {
     if (engineSize) filled++;
     if (files.length > 0) filled++;
     if (Object.keys(condition).length > 0) filled++;
-    if (note) filled++;
+    if (note || tent) filled++;
     return Math.round((filled / total) * 100);
   })();
 
@@ -149,6 +150,7 @@ export default function AddCarPage() {
           images: uploadedUrls,
           status: saveAsDraft ? 'draft' : 'available',
           note: note || null,
+          tent: tent || null,
         },
       ]);
 
@@ -379,15 +381,32 @@ export default function AddCarPage() {
           <ImageUploader onFilesReady={handleFilesReady} />
         </div>
 
-        {/* Section 7: Note */}
+        {/* Section 7: Tracking & Notes */}
         <div className="section-card">
-          <h2 className="text-sm font-bold text-slate-500 uppercase tracking-wider mb-4">หมายเหตุ</h2>
-          <textarea
-            value={note}
-            onChange={(e) => setNote(e.target.value)}
-            className="input-field min-h-[100px] resize-y"
-            placeholder="รายละเอียดเพิ่มเติม เช่น ประวัติการซ่อม, อุปกรณ์เสริม..."
-          />
+          <h2 className="text-sm font-bold text-slate-500 uppercase tracking-wider mb-4">ข้อมูลนายหน้า & หมายเหตุ</h2>
+          
+          <div className="mb-4">
+            <label className="input-label" htmlFor="tent">เต็นท์รถ / แหล่งที่มา (ดูได้เฉพาะแอดมิน)</label>
+            <input
+              id="tent"
+              type="text"
+              value={tent}
+              onChange={(e) => setTent(e.target.value)}
+              className="input-field"
+              placeholder="เช่น เต็นท์สมชาย, รับมาจากคนรู้จัก..."
+            />
+          </div>
+
+          <div>
+            <label className="input-label" htmlFor="note">หมายเหตุ</label>
+            <textarea
+              id="note"
+              value={note}
+              onChange={(e) => setNote(e.target.value)}
+              className="input-field min-h-[100px] resize-y"
+              placeholder="รายละเอียดเพิ่มเติม เช่น ประวัติการซ่อม, อุปกรณ์เสริม..."
+            />
+          </div>
         </div>
 
         {/* Submit Buttons */}

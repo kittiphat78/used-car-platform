@@ -110,7 +110,10 @@ export default function AddCarPage() {
             .from('car-images')
             .upload(filePath, file);
 
-          if (!uploadError) {
+          if (uploadError) {
+            console.error('Image upload error:', uploadError);
+            alert(`ไม่สามารถอัปโหลดรูปที่ ${i + 1} ได้: ${uploadError.message || 'Unknown Error'}\n\n*โปรดตรวจสอบว่าได้สร้าง Bucket "car-images" ใน Supabase แล้วหรือยัง*`);
+          } else {
             const { data } = supabase.storage
               .from('car-images')
               .getPublicUrl(filePath);
@@ -153,8 +156,10 @@ export default function AddCarPage() {
 
       alert('🎉 บันทึกข้อมูลรถยนต์เรียบร้อยแล้ว!');
       router.push('/admin');
-    } catch (err: unknown) {
-      const message = err instanceof Error ? err.message : 'Unknown error';
+    } catch (err: any) {
+      console.error('Save error deeply:', err);
+      const strError = typeof err === 'object' ? JSON.stringify(err, Object.getOwnPropertyNames(err)) : String(err);
+      const message = err?.message || err?.details || strError;
       alert(`เกิดข้อผิดพลาด: ${message}`);
     } finally {
       setLoading(false);

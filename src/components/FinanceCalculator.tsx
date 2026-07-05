@@ -10,20 +10,48 @@ interface CalculatorProps {
 }
 
 export default function FinanceCalculator({ cashPrice = 0, minDown = 0 }: CalculatorProps) {
+  const [localCashPrice, setLocalCashPrice] = useState(cashPrice);
   const [downPayment, setDownPayment] = useState(minDown);
+  const [principal, setPrincipal] = useState(Math.max(0, cashPrice - minDown));
+  
   const [interestRate, setInterestRate] = useState(DEFAULT_INTEREST_RATE);
   const [months, setMonths] = useState(DEFAULT_LOAN_TERM);
   const [balloonPayment, setBalloonPayment] = useState(0);
 
+  const handlePriceChange = (val: number) => {
+    const newVal = Math.max(0, val);
+    setLocalCashPrice(newVal);
+    // Keep down payment the same, adjust principal
+    setPrincipal(Math.max(0, newVal - downPayment));
+  };
+
+  const handleDownChange = (val: number) => {
+    const newVal = Math.max(0, val);
+    setDownPayment(newVal);
+    setPrincipal(Math.max(0, localCashPrice - newVal));
+  };
+
+  const handlePrincipalChange = (val: number) => {
+    const newVal = Math.max(0, val);
+    setPrincipal(newVal);
+    if (newVal > localCashPrice) {
+      setLocalCashPrice(newVal);
+      setDownPayment(0);
+    } else {
+      setDownPayment(Math.max(0, localCashPrice - newVal));
+    }
+  };
+
   const calculations = useMemo(() => {
-    const principal = cashPrice - downPayment - balloonPayment;
-    if (principal <= 0) {
+    const activePrincipal = principal - balloonPayment;
+
+    if (activePrincipal <= 0) {
       return { financeAmount: 0, totalInterest: 0, monthlyInstallment: 0, totalPayment: 0 };
     }
 
     const years = months / 12;
-    const totalInterest = principal * (interestRate / 100) * years;
-    const totalAmount = principal + totalInterest;
+    const totalInterest = activePrincipal * (interestRate / 100) * years;
+    const totalAmount = activePrincipal + totalInterest;
 
     // Flat Rate + VAT 7%
     const baseInstallment = totalAmount / months;
@@ -32,18 +60,14 @@ export default function FinanceCalculator({ cashPrice = 0, minDown = 0 }: Calcul
     const totalPayment = Math.round(installmentWithVat * months) + balloonPayment;
 
     return {
-      financeAmount: Math.max(0, principal),
+      financeAmount: Math.max(0, activePrincipal),
       totalInterest: Math.round(totalInterest * 1.07),
       monthlyInstallment,
       totalPayment,
     };
-  }, [downPayment, interestRate, months, cashPrice, balloonPayment]);
+  }, [principal, interestRate, months, balloonPayment]);
 
-  const downPercent = cashPrice > 0 ? ((downPayment / cashPrice) * 100).toFixed(0) : '0';
-
-  const handleDownPaymentInput = (value: number) => {
-    setDownPayment(Math.min(Math.max(0, value), cashPrice));
-  };
+  const downPercent = localCashPrice > 0 ? ((downPayment / localCashPrice) * 100).toFixed(0) : '0';
 
   return (
     <div id="finance-calculator">
@@ -54,66 +78,114 @@ export default function FinanceCalculator({ cashPrice = 0, minDown = 0 }: Calcul
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
           </svg>
         </div>
-        <div>
-          <h3 className="text-lg font-bold text-slate-800">
-            เครื่องคำนวณค่างวดไฟแนนซ์
-          </h3>
-          <p className="text-sm text-slate-500">
-            คำนวณค่างวดเบื้องต้นแบบ Flat Rate (รวม VAT 7%)
-          </p>
+        <div className="flex-1 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 className="text-lg font-bold text-slate-800">
+              เครื่องคำนวณค่างวดไฟแนนซ์
+            </h3>
+            <p className="text-sm text-slate-500">
+              คำนวณแบบ Flat Rate (รวม VAT 7%) ลิงก์ทุกค่าอัตโนมัติ
+            </p>
+          </div>
         </div>
       </div>
 
       <div className="space-y-6">
-        {/* Down Payment */}
-        <div>
-          <label className="input-label" htmlFor="down-payment">
-            เงินดาวน์
-            <span className="ml-2 text-[#1e3a5f] font-bold">({downPercent}%)</span>
-          </label>
-          <div className="flex gap-3 items-center">
-            <input
-              id="down-payment"
-              type="number"
-              value={downPayment}
-              onChange={(e) => handleDownPaymentInput(Number(e.target.value))}
-              className="input-field flex-1"
-              min={0}
-              max={cashPrice}
-              aria-describedby="down-payment-range"
-            />
-            <span className="text-sm text-slate-400 whitespace-nowrap">บาท</span>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {/* Cash Price */}
+          <div>
+            <label className="input-label" htmlFor="cash-price">
+              ราคารถ
+            </label>
+            <div className="flex gap-3 items-center">
+              <input
+                id="cash-price"
+                type="number"
+                value={localCashPrice || ''}
+                onChange={(e) => handlePriceChange(Number(e.target.value))}
+                className="input-field flex-1 text-lg font-medium"
+                min={0}
+                placeholder="ระบุราคารถ..."
+              />
+              <span className="text-sm text-slate-400 whitespace-nowrap">บาท</span>
+            </div>
           </div>
-          <input
-            id="down-payment-range"
-            type="range"
-            min={0}
-            max={cashPrice}
-            step={5000}
-            value={downPayment}
-            onChange={(e) => setDownPayment(Number(e.target.value))}
-            className="w-full mt-3"
-            aria-label={`เงินดาวน์ ${downPercent}%`}
-          />
-          <div className="flex justify-between text-xs text-slate-400 mt-1">
-            <span>฿0</span>
-            <span>{formatPrice(cashPrice)}</span>
+
+          {/* Down Payment */}
+          <div>
+            <label className="input-label" htmlFor="down-payment">
+              เงินดาวน์
+              <span className="ml-2 text-[#1e3a5f] font-bold">({downPercent}%)</span>
+            </label>
+            <div className="flex gap-3 items-center">
+              <input
+                id="down-payment"
+                type="number"
+                value={downPayment || ''}
+                onChange={(e) => handleDownChange(Number(e.target.value))}
+                className="input-field flex-1 text-lg font-medium"
+                min={0}
+                placeholder="ระบุเงินดาวน์..."
+              />
+              <span className="text-sm text-slate-400 whitespace-nowrap">บาท</span>
+            </div>
           </div>
         </div>
 
-        {/* Interest Rate */}
+        {/* Principal (Finance Amount) */}
         <div>
-          <label className="input-label" htmlFor="interest-rate">อัตราดอกเบี้ยต่อปี (%)</label>
-          <input
-            id="interest-rate"
-            type="number"
-            step="0.1"
-            min="0"
-            max="20"
-            value={interestRate}
-            onChange={(e) => setInterestRate(Number(e.target.value))}
-            className="input-field"
-          />
+          <label className="input-label" htmlFor="principal">
+            ยอดจัดไฟแนนซ์ (เงินต้น)
+          </label>
+          <div className="flex gap-3 items-center">
+            <input
+              id="principal"
+              type="number"
+              value={principal || ''}
+              onChange={(e) => handlePrincipalChange(Number(e.target.value))}
+              className="input-field flex-1 text-lg font-bold text-blue-700 bg-blue-50/50 border-blue-200"
+              min={0}
+              placeholder="ระบุยอดจัดไฟแนนซ์..."
+            />
+            <span className="text-sm text-slate-400 whitespace-nowrap">บาท</span>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {/* Interest Rate */}
+          <div>
+            <label className="input-label" htmlFor="interest-rate">อัตราดอกเบี้ยต่อปี (%)</label>
+            <input
+              id="interest-rate"
+              type="number"
+              step="0.1"
+              min="0"
+              max="20"
+              value={interestRate || ''}
+              onChange={(e) => setInterestRate(Number(e.target.value))}
+              className="input-field"
+            />
+          </div>
+
+          {/* Balloon Payment */}
+          <div>
+            <label className="input-label" htmlFor="balloon-payment">
+              บอลลูน (ค้างจ่ายงวดสุดท้าย)
+              <span className="text-slate-400 font-normal ml-1">ไม่บังคับ</span>
+            </label>
+            <div className="flex gap-3 items-center">
+              <input
+                id="balloon-payment"
+                type="number"
+                value={balloonPayment || ''}
+                onChange={(e) => setBalloonPayment(Math.max(0, Number(e.target.value)))}
+                className="input-field flex-1"
+                min={0}
+                placeholder="0"
+              />
+              <span className="text-sm text-slate-400 whitespace-nowrap">บาท</span>
+            </div>
+          </div>
         </div>
 
         {/* Loan Term */}
@@ -134,26 +206,6 @@ export default function FinanceCalculator({ cashPrice = 0, minDown = 0 }: Calcul
                 <div className="text-xs opacity-70 mt-0.5">{term.years}</div>
               </button>
             ))}
-          </div>
-        </div>
-
-        {/* Balloon Payment */}
-        <div>
-          <label className="input-label" htmlFor="balloon-payment">
-            บอลลูน (ค้างจ่ายงวดสุดท้าย)
-            <span className="text-slate-400 font-normal ml-1">ไม่บังคับ</span>
-          </label>
-          <div className="flex gap-3 items-center">
-            <input
-              id="balloon-payment"
-              type="number"
-              value={balloonPayment}
-              onChange={(e) => setBalloonPayment(Math.max(0, Number(e.target.value)))}
-              className="input-field flex-1"
-              min={0}
-              placeholder="0"
-            />
-            <span className="text-sm text-slate-400 whitespace-nowrap">บาท</span>
           </div>
         </div>
       </div>
